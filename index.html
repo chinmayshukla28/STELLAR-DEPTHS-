@@ -558,6 +558,62 @@ body{max-width:var(--shell);margin-inline:auto;overflow-x:hidden;position:relati
 #askbtn{display:none!important}
 .hbody{grid-template-columns:minmax(0,1fr)}
 
+/* ---------- depth & distance scale: "observatory instrument" ---------- */
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.dscale{--pn:0;--acc:var(--cyan);--glow:rgba(85,219,225,.55);position:relative;isolation:isolate;margin:8px max(16px,env(safe-area-inset-left,0px)) 38px;border:1px solid rgba(85,219,225,.2);border-radius:2px;background:linear-gradient(180deg,#071018,#05080f 60%);overflow:hidden}
+.dscale[data-mode=space]{--acc:var(--violet);--glow:rgba(154,141,255,.55);border-color:rgba(154,141,255,.26);background:linear-gradient(180deg,#0b0a1a,#05060f 60%)}
+body.jmode .dscale{--acc:var(--gold)}
+.ds-fx{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+.ds-cn{position:absolute;width:12px;height:12px;border-color:var(--acc);border-style:solid;border-width:0;opacity:.65;pointer-events:none;z-index:1}
+.ds-cn.a{top:6px;left:6px;border-top-width:1px;border-left-width:1px}.ds-cn.b{top:6px;right:6px;border-top-width:1px;border-right-width:1px}
+.ds-cn.c{bottom:6px;left:6px;border-bottom-width:1px;border-left-width:1px}.ds-cn.d{bottom:6px;right:6px;border-bottom-width:1px;border-right-width:1px}
+.ds-top{padding:16px 22px 0}
+.ds-inst{color:var(--mute);font-size:.66rem;letter-spacing:.18em}.ds-inst span{color:var(--acc)}
+.ds-tabs{display:grid;grid-template-columns:1fr 1fr;margin:14px 18px 0;border:1px solid var(--line-2);border-radius:2px}
+.ds-tabs[hidden]{display:none}
+.ds-tab{min-height:44px;padding:0 8px;font-family:var(--f-mono);font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);background:transparent;border:0;cursor:pointer;transition:color .25s,background .25s}
+.ds-tab+.ds-tab{border-left:1px solid var(--line-2)}
+.ds-tab.on{color:var(--ink);background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.02));box-shadow:inset 0 -1px 0 var(--acc)}
+.ds-read{padding:18px 22px 20px}
+.ds-k,.ds-lbl,.ds-cl{color:var(--acc)}
+.ds-big{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-top:6px;min-width:0}
+.ds-big b{font-family:var(--f-display);font-weight:400;font-size:clamp(2.8rem,calc(var(--vw)*16),4.6rem);line-height:1;letter-spacing:-.012em;overflow-wrap:anywhere;font-variant-numeric:lining-nums}
+.ds-big span{font-family:var(--f-display);font-style:italic;font-size:1.25rem;color:var(--ink-2)}
+.ds-sub{margin-top:6px;min-height:1.2em;color:var(--mute)}
+.ds-zone{margin-top:24px;padding-top:18px;border-top:1px solid var(--line-2)}
+.ds-zone h3{font-family:var(--f-display);font-weight:400;font-size:1.9rem;line-height:1.08;margin:6px 0 8px}
+.ds-zone p{margin:0;color:var(--ink-2);font-size:.98rem;min-height:4.8em}
+.ds-ctl{padding:4px 22px 22px}
+.ds-ruler{position:relative;height:60px;margin-top:10px}
+.ds-ruler::before{content:"";position:absolute;left:14px;right:14px;bottom:2px;height:18px;pointer-events:none;
+  background:linear-gradient(90deg,rgba(255,255,255,.55) 1px,transparent 1px) 0 100%/10% 18px repeat-x,linear-gradient(90deg,rgba(255,255,255,.22) 1px,transparent 1px) 0 100%/2% 8px repeat-x}
+.ds-ruler::after{content:"";position:absolute;right:13px;bottom:2px;width:1px;height:18px;background:rgba(255,255,255,.55);pointer-events:none}
+#ds-range{-webkit-appearance:none;appearance:none;position:absolute;inset:0;width:100%;height:100%;margin:0;background:transparent;cursor:grab;touch-action:pan-y}
+#ds-range:active{cursor:grabbing}
+#ds-range:focus-visible{outline:1px solid var(--acc);outline-offset:2px}
+#ds-range::-webkit-slider-runnable-track{height:60px;background:linear-gradient(90deg,var(--acc) calc(14px + (100% - 28px)*var(--pn)),rgba(255,255,255,.16) calc(14px + (100% - 28px)*var(--pn))) 0 22px/100% 2px no-repeat}
+#ds-range::-moz-range-track{height:60px;background:linear-gradient(90deg,var(--acc) calc(14px + (100% - 28px)*var(--pn)),rgba(255,255,255,.16) calc(14px + (100% - 28px)*var(--pn))) 0 22px/100% 2px no-repeat}
+#ds-range::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:60px;border:0;background:linear-gradient(var(--acc),var(--acc)) 50% 2px/2px 40px no-repeat,radial-gradient(circle,#fff 0 2px,var(--acc) 3px 5px,transparent 6px) 50% 17px/16px 16px no-repeat;filter:drop-shadow(0 0 5px var(--glow))}
+#ds-range::-moz-range-thumb{width:28px;height:60px;border:0;border-radius:0;background:linear-gradient(var(--acc),var(--acc)) 50% 2px/2px 40px no-repeat,radial-gradient(circle,#fff 0 2px,var(--acc) 3px 5px,transparent 6px) 50% 17px/16px 16px no-repeat;filter:drop-shadow(0 0 5px var(--glow))}
+.ds-ends{display:flex;justify-content:space-between;gap:12px;font-size:.64rem;color:var(--mute);margin-top:8px}
+.ds-ends span{min-width:0}
+.ds-stats{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);margin-top:22px}
+.ds-stats>div{padding:2px 12px;border-left:1px solid var(--line-2);min-width:0}
+.ds-stats svg{width:20px;height:20px;color:var(--acc);display:block;margin-bottom:8px}
+.ds-stats b{display:block;font-family:var(--f-display);font-weight:400;font-size:1.3rem;line-height:1.15;overflow-wrap:anywhere}
+.ds-stats span{display:block;color:var(--mute);font-size:.8rem;margin-top:4px}
+.ds-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.ds-chips[hidden]{display:none}
+.ds-chip{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 13px;border:1px solid var(--line-2);border-radius:2px;background:transparent;color:var(--ink-2);font:inherit;font-size:.84rem;cursor:pointer;transition:border-color .25s,color .25s,background .25s}
+.ds-chip svg{width:13px;height:13px;flex:none;color:var(--acc)}
+.ds-chip:hover,.ds-chip.on{border-color:var(--acc);color:var(--ink);background:rgba(255,255,255,.04)}
+.ds-src{margin-top:20px}
+.ds-src a{color:var(--acc);text-decoration:underline;text-underline-offset:2px}
+@media(prefers-reduced-motion:reduce){.ds-chip,.ds-tab{transition:none}}
+
+/* ---------- ambient dust: a few very faint motes across the whole app ---------- */
+#dust{position:fixed;top:0;bottom:0;left:var(--edge);right:var(--edge);width:auto;height:100%;z-index:30;pointer-events:none}
+
 </style>
 
 <div id="loader" role="status" aria-live="polite">
@@ -4215,6 +4271,7 @@ Views.home = () => {
   const dRow = (x, kind) => `<a class="trow" href="#daily"><img src="${Art.url(DL_ART[kind][0], DL_ART[kind][1] + x.id, 144, 108)}" alt="" width="72" height="54" loading="lazy"><div><span class="mono">${DL_LABEL[kind]}</span><h3>${esc(x.title)}</h3></div>${SCENE_ARROW}</a>`;
   const mRow = m => `<a class="trow" href="#missions"><img src="${thumb(m.art)}" alt="" width="72" height="54" loading="lazy"><div><span class="mono">${esc(m.agency)} · ${esc(TAGS[m.status])}</span><h3>${esc(m.name)}</h3><span class="trow-w">${esc(m.window)}</span></div>${SCENE_ARROW}</a>`;
   return `<div class="page enter home">${scenes.map(scene).join('')}
+  ${DScale.html('both')}
   <div class="wrap hlists">
     <section class="hl"><div class="hl-h"><h2>Today</h2><a href="#daily">All of today</a></div>${dRow(items.space, 'space')}${dRow(items.deep, 'deep')}${dRow(items.discovery, 'discovery')}</section>
     <section class="hl"><div class="hl-h"><h2>Upcoming launches &amp; expeditions</h2><a href="#missions">All missions</a></div>${up.map(mRow).join('')}<p class="src" style="margin-top:10px">Editorial snapshot ${esc(fmtDate(UPDATED))}. Dates are not live and tentative windows can change.</p></section>
@@ -4232,6 +4289,7 @@ Views.cosmos = () => {
     { ...P('future-exploration'), kicker: 'What comes next', meta: 'Human Journey' }];
   const adv = COSMOS.filter(c => c.group === 'advanced');
   return `<div class="page enter"><div class="wrap ph"><span class="mono">Cosmos</span><h1>The Universe, explored.</h1><p class="lede">Twelve primary topics, from our own Solar System to what comes next. Specialised physics lives in Advanced Science below.</p></div>
+  ${DScale.html('space')}
   <div class="wrap"><div class="tabs" role="group" aria-label="Filter"><button class="chip on" data-f="all">All</button><button class="chip" data-f="deep">Flagship</button><button class="chip" data-f="brief">Brief</button></div>
   <div class="grid c3 cgrid" id="cgrid">${primary.map(cell).join('')}</div>
   <div class="adv-h"><span class="mono">Advanced Science</span><h2>For when you want to go deeper</h2><p class="lede">Neutrinos, dark energy, gravitational waves and cosmology. These need a little more patience, and they are where much of today's discovery is happening.</p></div>
@@ -4273,6 +4331,7 @@ Views.abyss = () => {
   const L = ['ocean-zones', 'bioluminescence', 'deep-sea-creatures', 'undersea-volcanoes', 'hydrothermal-vents', 'abyssal-plains', 'ocean-mysteries', 'hadal-zone', 'mariana-trench', 'deep-sea-expeditions', 'ocean-technology'].map(id => BYID[id]);
   const cr = ABYSS.filter(a => a.type === 'creature');
   return `<div class="page enter dive"><div class="wrap dive-hero"><span class="mono">Abyss</span><h1>Descend into the unseen.</h1><p class="lede">Scroll down. The light fades, the pressure builds, and the strangest life on Earth appears.</p></div>
+  ${DScale.html('ocean')}
   ${L.map(it => `<section class="layer" data-depth="${it.depth}" data-dl="${esc(it.depthLabel || '')}"><div class="wrap"><div class="layer-in"><div><div class="depth">${esc(it.depthLabel || '')}</div><h2>${esc(it.title)}</h2><p class="lede">${esc(it.hook)}</p><div class="row" style="margin-top:16px"><a class="btn sm aby" href="#${it.id}">Read more</a>${saveBtn(it.id, 'btn sm savebtn')}</div></div>
     <a class="imgl" href="#${it.id}"><img src="${cover(it, 960, 540)}" alt="" loading="lazy" width="960" height="540"></a></div></div></section>`).join('')}
   <section class="layer"><div class="wrap">${secH('Field guide', 'Deep-sea creatures')}<div class="grid c3">${cr.map(c => card(c)).join('')}</div></div></section>
@@ -4331,6 +4390,176 @@ Views.credits = () => `<div class="page enter"><div class="wrap ph"><span class=
   <div class="block"><span class="mono">Next phase</span><h2>To connect later</h2><ul class="facts"><li>NASA APOD and Image Library (images, daily picture)</li><li>NASA Exoplanet Archive (confirmed exoplanet counts)</li><li>Launch Library 2 (launch schedules)</li><li>NOAA / OET expedition feeds</li><li>Supabase accounts and cross-device bookmarks; Android app (Expo) in the monorepo</li></ul></div></div></div>`;
 
 Views.notfound = () => `<div class="page enter"><div class="wrap ph"><span class="mono">Signal lost</span><h1>Nothing out here.</h1><p class="lede">That page doesn't exist, but there's plenty more to find.</p><a class="btn cos" href="#home">Back to Home</a></div></div>`;
+
+/* ===== Depth & Distance Scale =====
+   Home: both directions (toggle). Cosmos: space only. Abyss: ocean only.
+   All values are rounded, published figures; see the source line in the markup. */
+const DS_OCEAN = [
+  { v: 0,     name: 'Sunlight zone',   label: '0 – 200 m',          desc: 'Enough sunlight for photosynthesis. Most of the marine life we know lives in this thin top layer.' },
+  { v: 200,   name: 'Twilight zone',   label: '200 – 1,000 m',      desc: 'Faint blue light fades with depth. Many animals rise toward the surface at night to feed and sink back by day.' },
+  { v: 1000,  name: 'Midnight zone',   label: '1,000 – 4,000 m',    desc: 'No sunlight reaches here. Much of the light that exists is made by animals themselves: bioluminescence.' },
+  { v: 4000,  name: 'Abyssal zone',    label: '4,000 – 6,000 m',    desc: 'Cold, dark plains cover much of the seafloor. Food arrives mainly as particles sinking from above.' },
+  { v: 6000,  name: 'Hadal zone',      label: '6,000 m and deeper', desc: 'The deep ocean trenches, named after Hades. The deepest known point, Challenger Deep in the Mariana Trench, is about 10,935 m down.' }
+];
+const DS_OCEAN_MAX = 11000;
+const DS_OCEAN_JUMPS = [['Last light for photosynthesis', 200], ['Midnight begins', 1000], ['Titanic wreck ≈ 3,800 m', 3800], ['Hadal trenches', 6000], ['Challenger Deep ≈ 10,935 m', 10935]];
+
+const DS_LY = 9.4607e12;                       // km in one light-year
+const DS_SPACE = [
+  { km: 100,       name: 'Edge of space',            label: '≈ 100 km',          desc: 'The Kármán line is the conventional boundary of space. Driving that far at motorway speed would take about an hour.' },
+  { km: 400,       name: 'Low Earth orbit',          label: '≈ 400 km',          desc: 'The International Space Station orbits at roughly this height, travelling about 28,000 km/h.' },
+  { km: 35786,     name: 'Geostationary orbit',      label: '≈ 35,786 km',       desc: 'A satellite here circles once every 24 hours, so it seems to hover over a single spot on Earth.' },
+  { km: 384400,    name: 'The Moon',                 label: '≈ 384,400 km',      desc: 'The average Earth–Moon distance. Apollo crews took about three days to travel it; light takes just over a second.' },
+  { km: 1.496e8,   name: 'The Sun',                  label: '1 AU ≈ 149.6 million km', desc: 'One astronomical unit is the average Earth–Sun distance. The sunlight you see left the Sun about eight minutes ago.' },
+  { km: 4.5e9,     name: 'Neptune',                  label: '≈ 30 AU',           desc: 'The outermost planet, about 30 times farther from the Sun than Earth is. Sunlight needs roughly four hours to get here.' },
+  { km: 2.59e10,   name: 'Voyager 1',                label: '≈ 1 light-day',     desc: 'Launched in 1977, Voyager 1 is the most distant human-made object. NASA noted it reaches about one light-day from Earth in November 2026: a radio signal now takes a full day.' },
+  { km: 4.017e13,  name: 'Proxima Centauri',         label: '≈ 4.2 light-years', desc: 'The nearest known star beyond the Sun. At Voyager 1’s speed the trip would take roughly 75,000 years.' },
+  { km: 2.46e17,   name: 'Heart of the Milky Way',   label: '≈ 26,000 light-years', desc: 'Our Sun lies about 26,000 light-years from the galactic centre. The whole Milky Way is roughly 100,000 light-years across.' },
+  { km: 2.37e19,   name: 'Andromeda Galaxy',         label: '≈ 2.5 million light-years', desc: 'The nearest large galaxy. The light reaching your eyes left it before modern humans existed.' },
+  { km: 4.4e23,    name: 'Edge of the observable universe', label: '≈ 46.5 billion light-years', desc: 'The radius of the observable universe today. Space has expanded while light travelled, which is why this is larger than 13.8 billion light-years. Beyond it, light has not yet had time to reach us.' }
+];
+const DS_SP_MIN = Math.log10(100), DS_SP_MAX = Math.log10(4.4e23), DS_SP_STEPS = 1000;
+const dsPosOf = km => Math.round((Math.log10(km) - DS_SP_MIN) / (DS_SP_MAX - DS_SP_MIN) * DS_SP_STEPS);
+const dsKmOf = pos => Math.pow(10, DS_SP_MIN + pos / DS_SP_STEPS * (DS_SP_MAX - DS_SP_MIN));
+const DS_SPACE_JUMPS = [['Moon', 384400], ['Sun', 1.496e8], ['Neptune', 4.5e9], ['Voyager 1', 2.59e10], ['Nearest star', 4.017e13], ['Milky Way centre', 2.46e17], ['Andromeda', 2.37e19], ['Observable edge', 4.4e23]];
+
+const DScale = (() => {
+  const st = { mode: 'ocean', variant: 'both', ocean: 3800, km: 384400 };   // km keeps the exact value when a landmark chip is used
+  const g = id => document.getElementById(id);
+  const n0 = x => Math.round(x).toLocaleString('en-US');
+  const sig = (x, d = 3) => { const r = Number(x.toPrecision(d)); return r >= 1000 ? n0(r) : String(r); };
+  const SUP = { '-': '⁻', '0': '⁰', '1': '¹', '2': '²', '3': '³', '4': '⁴', '5': '⁵', '6': '⁶', '7': '⁷', '8': '⁸', '9': '⁹' };
+  const sci = x => { const [m, e] = x.toExponential(1).split('e'); return m + ' × 10' + String(+e).split('').map(c => SUP[c] || c).join(''); };
+  const dur = s => {                                    // seconds → readable time
+    if (s < 1) return sig(s * 1000, 2) + ' milliseconds';
+    if (s < 60) return sig(s, 3) + ' seconds';
+    if (s < 3600) return sig(s / 60, 3) + ' minutes';
+    if (s < 86400) return sig(s / 3600, 3) + ' hours';
+    const y = s / 31557600;
+    if (y < 1) return sig(s / 86400, 3) + ' days';
+    if (y < 1e6) return sig(y, 3) + ' years';
+    for (const [k, w] of [[1e15, 'quadrillion'], [1e12, 'trillion'], [1e9, 'billion'], [1e6, 'million']]) if (y >= k) return sig(y / k, 3) + ' ' + w + ' years';
+    return sig(y, 3) + ' years';
+  };
+  const dist = km => {                                  // km → [number text, unit]
+    const ly = km / DS_LY;
+    if (km < 1e6) return [n0(km), 'km'];
+    if (ly < 0.1) return [sig(km / 1.496e8, 3), 'AU'];
+    if (ly < 1e6) return [sig(ly, 3), 'light-years'];
+    if (ly < 1e9) return [sig(ly / 1e6, 3), 'million light-years'];
+    return [sig(ly / 1e9, 3), 'billion light-years'];
+  };
+  const light = m => m < 200 ? 'Sunlight: photosynthesis possible' : m < 1000 ? 'Faint twilight, no photosynthesis' : 'Permanent darkness';
+  const ICO = { gauge: '<path d="M4 16a8 8 0 1 1 16 0M12 16l4-4"/>', bulb: '<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.8.8 1 1.5 1 2.5h6c0-1 .2-1.7 1-2.5A6 6 0 0 0 12 3z"/>', clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>', run: '<path d="M5 19 19 5M14 5h5v5"/>' };
+  const svg = (p, id) => `<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"${id ? ` id="${id}"` : ''}>${p}</svg>`;
+
+  const html = (variant = 'both') => {
+    st.variant = variant; st.mode = variant === 'space' ? 'space' : 'ocean';
+    const chips = (list, mode) => list.map(([t, v]) => `<button type="button" class="ds-chip" data-ds-jump="${v}" data-ds-m="${mode}">${svg('<path d="' + (mode === 'ocean' ? 'M12 5v14M6 13l6 6 6-6' : 'M12 19V5M6 11l6-6 6 6') + '"/>')}${esc(t)}</button>`).join('');
+    const one = variant !== 'both';
+    return `<section class="dscale" id="dscale" data-mode="${st.mode}" data-variant="${variant}" aria-labelledby="ds-title"><canvas class="ds-fx" id="ds-fx" aria-hidden="true"></canvas><i class="ds-cn a"></i><i class="ds-cn b"></i><i class="ds-cn c"></i><i class="ds-cn d"></i>
+  <div class="ds-top"><span class="mono ds-inst" id="ds-title">Interactive scale · <span id="ds-inst">Depth sounder</span></span></div>
+  <div class="ds-tabs" role="group" aria-label="Choose a scale"${one ? ' hidden' : ''}><button type="button" class="ds-tab" data-ds-mode="ocean" aria-pressed="${st.mode === 'ocean'}"><span aria-hidden="true">↓</span> Ocean depth</button><button type="button" class="ds-tab" data-ds-mode="space" aria-pressed="${st.mode === 'space'}"><span aria-hidden="true">↑</span> Space distance</button></div>
+  <div class="ds-read"><span class="ds-k mono" id="ds-k">Current depth</span><div class="ds-big"><b id="ds-val">0</b><span id="ds-unit">m</span></div><div class="ds-sub mono" id="ds-sub"></div>
+    <div class="ds-zone"><span class="ds-lbl mono" id="ds-lbl"></span><h3 id="ds-name"></h3><p id="ds-desc"></p></div></div>
+  <div class="ds-ctl"><label class="mono ds-cl" for="ds-range" id="ds-cl">Move the descent control</label>
+    <div class="ds-ruler"><input type="range" id="ds-range" min="0" max="${DS_OCEAN_MAX}" step="10" value="${st.ocean}"></div>
+    <div class="ds-ends mono"><span id="ds-e0">Surface</span><span id="ds-e1">11,000 m</span></div>
+    <div class="ds-stats"><div>${svg(ICO.gauge, 'ds-i1')}<b id="ds-s1v"></b><span id="ds-s1l"></span></div><div>${svg(ICO.bulb, 'ds-i2')}<b id="ds-s2v"></b><span id="ds-s2l"></span></div></div>
+    <div class="ds-chips" id="ds-chips-ocean">${chips(DS_OCEAN_JUMPS, 'ocean')}</div><div class="ds-chips" id="ds-chips-space" hidden>${chips(DS_SPACE_JUMPS, 'space')}</div>
+    <p class="src ds-src">Rounded, published figures. Ocean zones: <a href="https://oceanexplorer.noaa.gov/" target="_blank" rel="noopener">NOAA Ocean Exploration</a>. Pressure uses the rule of thumb of about +1 atm per 10 m of seawater. Voyager 1: <a href="https://svs.gsfc.nasa.gov/15120" target="_blank" rel="noopener">NASA</a>. Light-travel times use the speed of light; the edge of the observable universe is a comoving distance, so it exceeds the universe’s age in light-years.</p></div>
+</section>`;
+  };
+
+  /* ---- drifting particles inside the panel: twinkling stars (space) / falling marine snow (ocean) ---- */
+  const fx = { raf: 0, cv: null, items: [], w: 0, h: 0, mode: '', vis: true, io: null };
+  const fxSeed = () => {
+    const n = fx.mode === 'space' ? 46 : 34; fx.items = [];
+    for (let i = 0; i < n; i++) fx.items.push({ x: Math.random(), y: Math.random(), r: .5 + Math.random() * (fx.mode === 'space' ? 1.1 : 1.6), s: .2 + Math.random() * .8, p: Math.random() * 6.28, a: .25 + Math.random() * .5 });
+  };
+  const fxSize = () => { const cv = fx.cv, r = cv.getBoundingClientRect(), dpr = Math.min(2, devicePixelRatio || 1); fx.w = r.width; fx.h = r.height; cv.width = Math.round(r.width * dpr); cv.height = Math.round(r.height * dpr); cv.getContext('2d').setTransform(dpr, 0, 0, dpr, 0, 0); };
+  const fxFrame = t => {
+    const cv = fx.cv; if (!cv || !cv.isConnected) { fx.raf = 0; return; }
+    fx.raf = requestAnimationFrame(fxFrame); if (!fx.vis || document.hidden) return;
+    if (Math.abs(cv.getBoundingClientRect().width - fx.w) > 1) fxSize();
+    const c = cv.getContext('2d'), sp = fx.mode === 'space'; c.clearRect(0, 0, fx.w, fx.h);
+    for (const q of fx.items) {
+      if (!REDUCED) { q.y += (sp ? .00004 : .00018) * q.s * 16; q.x += (sp ? .00002 : -.00003) * q.s * 16; if (q.y > 1.02) { q.y = -.02; q.x = Math.random(); } if (q.x < -.02) q.x = 1.02; if (q.x > 1.02) q.x = -.02; }
+      const tw = sp ? .55 + .45 * Math.sin(t / 900 * q.s + q.p) : .75 + .25 * Math.sin(t / 2400 + q.p), al = q.a * tw;
+      const X = q.x * fx.w, Y = q.y * fx.h;
+      if (sp) { c.fillStyle = `rgba(214,206,255,${al})`; c.beginPath(); c.arc(X, Y, q.r, 0, 6.283); c.fill(); if (q.r > 1.15) { c.strokeStyle = `rgba(214,206,255,${al * .5})`; c.lineWidth = .6; c.beginPath(); c.moveTo(X - q.r * 3, Y); c.lineTo(X + q.r * 3, Y); c.moveTo(X, Y - q.r * 3); c.lineTo(X, Y + q.r * 3); c.stroke(); } }
+      else { c.fillStyle = `rgba(150,230,240,${al * .8})`; c.beginPath(); c.arc(X, Y, q.r, 0, 6.283); c.fill(); }
+    }
+  };
+  const fxStart = () => {
+    const cv = g('ds-fx'); if (!cv) return; fx.cv = cv; fx.mode = st.mode; fxSeed(); fxSize();
+    if (fx.io) fx.io.disconnect();
+    try { fx.io = new IntersectionObserver(es => { fx.vis = es[0].isIntersecting; }); fx.io.observe(cv); } catch (e) { fx.vis = true; }
+    if (!fx.raf) fx.raf = requestAnimationFrame(fxFrame);
+  };
+
+  const update = () => {
+    const root = g('dscale'); if (!root) return;
+    const rng = g('ds-range'), o = st.mode === 'ocean', set = (id, t) => { const e = g(id); if (e) e.textContent = t; };
+    let z, pct, vt;
+    if (o) {
+      const m = st.ocean; z = DS_OCEAN.filter(s => m >= s.v).pop();
+      set('ds-val', n0(m)); set('ds-unit', 'm'); set('ds-sub', '≈ ' + n0(m * 3.28084) + ' ft');
+      set('ds-s1v', '≈ ' + n0(1 + m / 10) + ' atm'); set('ds-s1l', 'Approximate water pressure'); set('ds-s2v', light(m)); set('ds-s2l', 'Light conditions');
+      pct = m / DS_OCEAN_MAX; vt = n0(m) + ' metres, ' + z.name;
+    } else {
+      const km = st.km; z = DS_SPACE.filter(s => km >= s.km * 0.9999).pop() || DS_SPACE[0];
+      const [v, u] = dist(km), ly = km / DS_LY;
+      set('ds-val', v); set('ds-unit', u); set('ds-sub', '≈ ' + sci(km) + ' km');
+      set('ds-s1v', ly > 1.38e10 ? 'Up to 13.8 billion years' : dur(km / 299792.458)); set('ds-s1l', 'Light takes to cover this distance');
+      set('ds-s2v', dur(km / 17)); set('ds-s2l', 'At Voyager 1’s speed (≈ 17 km/s)');
+      pct = dsPosOf(km) / DS_SP_STEPS; vt = v + ' ' + u + ' from Earth, ' + z.name;
+    }
+    set('ds-lbl', z.label); set('ds-name', z.name); set('ds-desc', z.desc);
+    rng.value = o ? st.ocean : dsPosOf(st.km); rng.setAttribute('aria-valuetext', vt); root.style.setProperty('--pn', pct);
+    root.querySelectorAll('.ds-chip').forEach(c => { const same = c.dataset.dsM === st.mode && (o ? +c.dataset.dsJump === st.ocean : Math.abs(+c.dataset.dsJump / st.km - 1) < 1e-4); c.setAttribute('aria-pressed', same); c.classList.toggle('on', same); });
+  };
+  const setMode = mode => {
+    const root = g('dscale'); if (!root) return; st.mode = mode; root.dataset.mode = mode; const o = mode === 'ocean', rng = g('ds-range');
+    root.querySelectorAll('.ds-tab').forEach(b => { const on = b.dataset.dsMode === mode; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
+    rng.min = 0; rng.max = o ? DS_OCEAN_MAX : DS_SP_STEPS; rng.step = o ? 10 : 1;
+    g('ds-chips-ocean').hidden = !o; g('ds-chips-space').hidden = o;
+    g('ds-inst').textContent = o ? 'Depth sounder' : 'Distance rangefinder';
+    g('ds-k').textContent = o ? 'Current depth' : 'Distance from Earth'; g('ds-cl').textContent = o ? 'Move the descent control' : 'Move the distance control';
+    g('ds-e0').textContent = o ? 'Surface' : '100 km'; g('ds-e1').textContent = o ? '11,000 m' : '46.5 billion light-years';
+    g('ds-i1').innerHTML = o ? ICO.gauge : ICO.clock; g('ds-i2').innerHTML = o ? ICO.bulb : ICO.run;
+    update(); if (fx.cv && fx.cv.isConnected && fx.mode !== mode) { fx.mode = mode; fxSeed(); }
+  };
+  /* called after a page that contains the scale has been rendered */
+  const mount = () => { if (!g('dscale')) return; setMode(st.mode); fxStart(); };
+  document.addEventListener('input', e => { if (e.target && e.target.id === 'ds-range') { if (st.mode === 'ocean') st.ocean = +e.target.value; else st.km = dsKmOf(+e.target.value); update(); } });
+  document.addEventListener('click', e => {
+    const t = e.target.closest && e.target.closest('[data-ds-mode],[data-ds-jump]'); if (!t || !g('dscale') || !g('dscale').contains(t)) return;
+    if (t.dataset.dsMode) { setMode(t.dataset.dsMode); return; }
+    if (st.mode === 'ocean') st.ocean = +t.dataset.dsJump; else st.km = +t.dataset.dsJump; update();
+  });
+  return { html, mount, update, setMode };
+})();
+
+/* Ambient dust: ~24 faint motes drifting across the app. Pauses when the tab is hidden; static under reduced-motion. */
+(() => {
+  const cv = document.createElement('canvas'); cv.id = 'dust'; cv.setAttribute('aria-hidden', 'true'); document.body.appendChild(cv);
+  const c = cv.getContext('2d'); let w = 0, h = 0;
+  const size = () => { const r = cv.getBoundingClientRect(), d = Math.min(2, devicePixelRatio || 1); w = r.width; h = r.height; cv.width = Math.round(w * d); cv.height = Math.round(h * d); c.setTransform(d, 0, 0, d, 0, 0); };
+  const N = 24, P = Array.from({ length: N }, () => ({ x: Math.random(), y: Math.random(), r: .5 + Math.random() * .9, s: .3 + Math.random() * .7, p: Math.random() * 6.28, a: .16 + Math.random() * .22 }));
+  const tint = () => document.body.classList.contains('abyss-mode') ? '150,230,240' : document.body.classList.contains('jmode') ? '240,205,140' : '205,200,255';
+  const frame = t => {
+    requestAnimationFrame(frame); if (document.hidden) return;
+    if (Math.abs(cv.getBoundingClientRect().width - w) > 1 || Math.abs(cv.getBoundingClientRect().height - h) > 1) size();
+    c.clearRect(0, 0, w, h); const col = tint();
+    for (const q of P) {
+      if (!REDUCED) { q.y -= .00005 * q.s * 16; q.x += Math.sin(t / 5000 + q.p) * .00004 * 16; if (q.y < -.02) { q.y = 1.02; q.x = Math.random(); } }
+      const al = q.a * (.55 + .45 * Math.sin(t / 1800 * q.s + q.p));
+      c.fillStyle = `rgba(${col},${al})`; c.beginPath(); c.arc(q.x * w, q.y * h, q.r, 0, 6.283); c.fill();
+    }
+  };
+  size(); requestAnimationFrame(frame);
+})();
 
 /* Stellar Depths — router, interactions, search, Ask Stellar Depths */
 const view = $('#view');
@@ -4498,6 +4727,7 @@ function render() {
   if (it) { State.touchDay(); const hist = store.get('beyond.history', []).filter(x => x !== it.id); hist.unshift(it.id); store.set('beyond.history', hist.slice(0, 30)); }
   if (id === 'journey') journeyPage();
   if (id === 'planet-lab') planetLab(); if (id === 'scale') scalePage(); if (id === 'abyss') abyssGauge();
+  if (id === 'home' || id === 'cosmos' || id === 'abyss') DScale.mount();
   if (id === 'missions') { const g = $('#mgrid'); g.innerHTML = Views.missionsList(mf.a, mf.s); $$('#mf-a .chip').forEach(c => c.classList.toggle('on', c.dataset.v === mf.a)); $$('#mf-s .chip').forEach(c => c.classList.toggle('on', c.dataset.v === mf.s)); }
   if (id === 'home' || id === 'daily') State.touchDay();
   $('#askbtn').dataset.ctx = it ? it.title : '';
